@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Erlang C — Monthly FTE Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2026;
+    --border: rgba(255,255,255,0.07);
+    --border-accent: rgba(255,255,255,0.14);
+    --text: #e8eaf0;
+    --text-muted: #6b7280;
+    --text-dim: #9ca3af;
+    --teal: #2dd4a0;
+    --teal-dim: #1a8a68;
+    --teal-bg: rgba(45,212,160,0.08);
+    --teal-bg2: rgba(45,212,160,0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.08);
+    --red: #f87171;
+    --red-bg: rgba(248,113,113,0.08);
+    --green: #86efac;
+    --green-bg: rgba(134,239,172,0.08);
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px; font-weight: 500;
+    color: #0e0f11;
+    flex-shrink: 0;
+  }
+
+  header h1 { font-size: 15px; font-weight: 500; color: var(--text); }
+  header p  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  .main { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  .intro {
+    background: var(--teal-bg);
+    border: 1px solid rgba(45,212,160,0.18);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .intro strong { color: var(--teal); font-weight: 500; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-family: var(--mono);
+  }
+  .field input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 15px;
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--teal-dim);
+    background: var(--surface);
+  }
+
+  .shrink-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 6px;
+  }
+  .shrink-row input[type=range] {
+    flex: 1; accent-color: var(--teal);
+    background: transparent; border: none; padding: 0;
+    cursor: pointer;
+  }
+  .shrink-val {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teal);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 11px;
+    background: var(--teal);
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0e0f11;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:active { transform: scale(0.99); }
+
+  .results-section { margin-top: 28px; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+  }
+  .metric.big {
+    border-color: rgba(45,212,160,0.25);
+    background: var(--teal-bg);
+  }
+  .metric .m-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-family: var(--mono); }
+  .metric .m-val {
+    font-size: 26px; font-weight: 300;
+    font-family: var(--mono); color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .metric.big .m-val { color: var(--teal); }
+  .metric .m-unit { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .steps { margin-bottom: 24px; }
+  .step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border-accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .step-formula {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .step-value {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--teal);
+  }
+  .step-note { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .agent-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 12px; font-family: var(--mono);
+    margin-top: 10px;
+  }
+  .agent-table th {
+    text-align: left; padding: 6px 10px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .agent-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  .agent-table tr.pass td { color: var(--green); background: var(--green-bg); }
+  .agent-table tr.fail td { color: var(--text-dim); }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 2px 8px; border-radius: 100px;
+    font-family: var(--sans);
+  }
+  .badge-pass { background: var(--green-bg); color: var(--green); border: 1px solid rgba(134,239,172,0.2); }
+  .badge-fail { background: var(--red-bg); color: var(--red); border: 1px solid rgba(248,113,113,0.15); }
+
+  .hidden { display: none; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+  }
+
+  .panel-title-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .panel-title-row .panel-title { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">EC</div>
+  <div>
+    <h1>Erlang C — Monthly FTE Calculator</h1>
+    <p>Inbound call center staffing using Erlang C queueing model</p>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="intro">
+    <strong>Erlang C</strong> models an infinite-wait queue (no abandonment). It answers: given a call volume, AHT, and service level target, how many concurrent agents — and therefore how many FTEs — do you need? Adjust inputs and click <strong>Calculate</strong>.
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">Call &amp; service parameters</div>
+
+      <div class="field">
+        <label>Monthly volume (calls)</label>
+        <input type="number" id="volume" value="2200" min="1" />
+      </div>
+      <div class="field">
+        <label>Average handle time — AHT (seconds)</label>
+        <input type="number" id="aht" value="408" min="1" />
+      </div>
+      <div class="field">
+        <label>Service level target (%)</label>
+        <input type="number" id="sl_target" value="80" min="1" max="100" />
+      </div>
+      <div class="field">
+        <label>Answer within (seconds)</label>
+        <input type="number" id="sl_time" value="30" min="1" />
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Operations &amp; workforce</div>
+
+      <div class="field">
+        <label>Working days / month</label>
+        <input type="number" id="work_days" value="22" min="1" />
+      </div>
+      <div class="field">
+        <label>Operating hours / day</label>
+        <input type="number" id="hours_day" value="8" min="1" max="24" />
+      </div>
+      <div class="field">
+        <label>Shrinkage (breaks, training, absenteeism)</label>
+        <div class="shrink-row">
+          <input type="range" id="shrinkage" min="0" max="50" step="1" value="30" />
+          <span class="shrink-val" id="shrink-display">30%</span>
+        </div>
+      </div>
+
+      <button class="btn" onclick="compute()">Calculate FTE requirements →</button>
+    </div>
+  </div>
+
+  <div class="results-section" id="results-section">
+    <div style="margin: 28px 0 12px; display:flex; align-items:center; gap:8px;">
+      <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500; color:var(--text-muted);">Results</span>
+      <span style="flex:1; height:1px; background:var(--border);"></span>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric"><div class="m-label">λ — hourly rate</div><div class="m-val" id="r-lambda">—</div><div class="m-unit">calls / hour</div></div>
+      <div class="metric"><div class="m-label">A — traffic (Erlangs)</div><div class="m-val" id="r-traffic">—</div><div class="m-unit">Erlangs</div></div>
+      <div class="metric"><div class="m-label">Concurrent agents (N)</div><div class="m-val" id="r-agents">—</div><div class="m-unit">minimum</div></div>
+      <div class="metric"><div class="m-label">Achieved service level</div><div class="m-val" id="r-sl">—</div><div class="m-unit">at threshold</div></div>
+      <div class="metric"><div class="m-label">Est. avg speed of answer</div><div class="m-val" id="r-asa">—</div><div class="m-unit">seconds</div></div>
+      <div class="metric big"><div class="m-label">Base FTE</div><div class="m-val" id="r-base-fte">—</div><div class="m-unit">no shrinkage</div></div>
+      <div class="metric big"><div class="m-label">Required FTE</div><div class="m-val" id="r-final-fte">—</div><div class="m-unit">incl. shrinkage</div></div>
+    </div>
+
+    <div style="margin: 24px 0 12px; display:flex; align-items:center; gap:8px;">
+      <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500; color:var(--text-muted);">Methodology — step by step</span>
+      <span style="flex:1; height:1px; background:var(--border);"></span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Operating hours</div>
+          <div class="step-formula" id="s1-formula">—</div>
+          <div class="step-value" id="s1-value">—</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Hourly call rate (λ)</div>
+          <div class="step-formula" id="s2-formula">—</div>
+          <div class="step-value" id="s2-value">—</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Traffic intensity in Erlangs (A = λ × AHT ÷ 3600)</div>
+          <div class="step-formula" id="s3-formula">—</div>
+          <div class="step-value" id="s3-value">—</div>
+          <div class="step-note">A must be &lt; N (agents) for a stable queue.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Erlang C — iterate N until service level target is met</div>
+          <div class="step-note" style="margin-bottom:8px;">SL = 1 − C(N,A) × e^(−(N−A) × T ÷ AHT) &nbsp;where T = answer threshold</div>
+          <div id="agent-table-wrap"></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Base FTE (concurrent agents = FTE at 100% occupancy)</div>
+          <div class="step-formula" id="s5-formula">—</div>
+          <div class="step-value" id="s5-value">—</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Required FTE with shrinkage</div>
+          <div class="step-formula" id="s6-formula">—</div>
+          <div class="step-value" id="s6-value">—</div>
+          <div class="step-note">Shrinkage = time agents are scheduled but unavailable to handle calls.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:11px; color:var(--text-muted); font-family:var(--mono); padding: 12px 16px; background:var(--surface2); border-radius:var(--radius); line-height:1.8;">
+      Assumptions: uniform call distribution across all operating hours · 1 operating shift · standard Erlang C (no abandonment) · shrinkage applied uniformly
+    </div>
+  </div>
+</div>
+
+<footer>erlang-c-fte-calculator · Erlang C queueing model · open source</footer>
+
+<script>
+function erlangC(A, N) {
+  if (N <= A) return 1;
+  let sumTerm = 1, aPow = 1;
+  for (let k = 1; k < N; k++) { aPow *= A / k; sumTerm += aPow; }
+  aPow *= A / N;
+  const lastTerm = aPow * N / (N - A);
+  return lastTerm / (sumTerm + lastTerm);
+}
+
+function serviceLevel(N, A, T, AHT) {
+  const Pc = erlangC(A, N);
+  return 1 - Pc * Math.exp(-(N - A) * T / AHT);
+}
+
+function calcASA(N, A, AHT) {
+  return erlangC(A, N) * AHT / (N - A);
+}
+
+function compute() {
+  const volume   = parseFloat(document.getElementById('volume').value)    || 0;
+  const aht      = parseFloat(document.getElementById('aht').value)       || 0;
+  const slTarget = parseFloat(document.getElementById('sl_target').value) / 100;
+  const slTime   = parseFloat(document.getElementById('sl_time').value)   || 30;
+  const workDays = parseFloat(document.getElementById('work_days').value) || 22;
+  const hoursDay = parseFloat(document.getElementById('hours_day').value) || 8;
+  const shrinkage= parseFloat(document.getElementById('shrinkage').value) / 100;
+
+  const opHours = workDays * hoursDay;
+  const lambda  = volume / opHours;
+  const A       = lambda * aht / 3600;
+
+  // Find minimum N
+  let N = Math.max(1, Math.ceil(A) + 1);
+  const rows = [];
+  for (let n = Math.max(1, Math.ceil(A)); n <= Math.ceil(A) + 15; n++) {
+    if (n <= A) { rows.push({ n, pc: 1, sl: 0, pass: false }); continue; }
+    const pc = erlangC(A, n);
+    const sl = serviceLevel(n, A, slTime, aht);
+    const pass = sl >= slTarget;
+    rows.push({ n, pc, sl, pass });
+    if (pass) { N = n; break; }
+  }
+
+  const sl_achieved = serviceLevel(N, A, slTime, aht);
+  const asa         = calcASA(N, A, aht);
+  const baseFTE     = N;
+  const finalFTE    = N / (1 - shrinkage);
+
+  document.getElementById('r-lambda').textContent    = lambda.toFixed(2);
+  document.getElementById('r-traffic').textContent   = A.toFixed(4);
+  document.getElementById('r-agents').textContent    = N;
+  document.getElementById('r-sl').textContent        = (sl_achieved * 100).toFixed(1) + '%';
+  document.getElementById('r-asa').textContent       = asa.toFixed(1) + 's';
+  document.getElementById('r-base-fte').textContent  = baseFTE;
+  document.getElementById('r-final-fte').textContent = finalFTE.toFixed(2) + ' → ' + Math.ceil(finalFTE);
+
+  document.getElementById('s1-formula').textContent = workDays + ' days × ' + hoursDay + ' hrs/day';
+  document.getElementById('s1-value').textContent   = '= ' + opHours + ' operating hours/month';
+
+  document.getElementById('s2-formula').textContent = volume + ' calls ÷ ' + opHours + ' hrs';
+  document.getElementById('s2-value').textContent   = '= ' + lambda.toFixed(4) + ' calls/hour';
+
+  document.getElementById('s3-formula').textContent = lambda.toFixed(4) + ' × ' + aht + ' ÷ 3600';
+  document.getElementById('s3-value').textContent   = '= ' + A.toFixed(4) + ' Erlangs';
+
+  let tbl = '<table class="agent-table"><thead><tr><th>N agents</th><th>P(wait)</th><th>Service level</th><th>Meets target?</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const cls = r.pass ? 'pass' : 'fail';
+    const badge = r.pass
+      ? '<span class="badge badge-pass">✓ yes</span>'
+      : '<span class="badge badge-fail">✗ no</span>';
+    tbl += `<tr class="${cls}"><td>${r.n}</td><td>${(r.pc*100).toFixed(1)}%</td><td>${(r.sl*100).toFixed(1)}%</td><td>${badge}</td></tr>`;
+  });
+  tbl += '</tbody></table>';
+  document.getElementById('agent-table-wrap').innerHTML = tbl;
+
+  document.getElementById('s5-formula').textContent = 'Minimum concurrent agents required';
+  document.getElementById('s5-value').textContent   = '= ' + baseFTE + ' FTE';
+
+  document.getElementById('s6-formula').textContent = baseFTE + ' ÷ (1 − ' + (shrinkage*100).toFixed(0) + '%)';
+  document.getElementById('s6-value').textContent   = '= ' + finalFTE.toFixed(4) + ' → round up to ' + Math.ceil(finalFTE) + ' FTE';
+}
+
+document.getElementById('shrinkage').addEventListener('input', function() {
+  document.getElementById('shrink-display').textContent = this.value + '%';
+});
+
+compute();
+</script>
+</body>
+</html>

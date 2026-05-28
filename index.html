@@ -21,248 +21,113 @@
     --teal: #2dd4a0;
     --teal-dim: #1a8a68;
     --teal-bg: rgba(45,212,160,0.08);
-    --teal-bg2: rgba(45,212,160,0.14);
     --amber: #f59e0b;
-    --amber-bg: rgba(245,158,11,0.08);
+    --amber-bg: rgba(245,158,11,0.10);
+    --amber-border: rgba(245,158,11,0.22);
     --red: #f87171;
     --red-bg: rgba(248,113,113,0.08);
     --green: #86efac;
     --green-bg: rgba(134,239,172,0.08);
+    --blue: #7dd3fc;
+    --blue-bg: rgba(125,211,252,0.08);
+    --blue-border: rgba(125,211,252,0.22);
     --mono: 'IBM Plex Mono', monospace;
     --sans: 'IBM Plex Sans', system-ui, sans-serif;
     --radius: 6px;
     --radius-lg: 10px;
   }
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
 
-  header {
-    border-bottom: 1px solid var(--border);
-    padding: 20px 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .logo-mark {
-    width: 32px; height: 32px;
-    background: var(--teal);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono);
-    font-size: 13px; font-weight: 500;
-    color: #0e0f11;
-    flex-shrink: 0;
-  }
-
+  header { border-bottom: 1px solid var(--border); padding: 20px 32px; display: flex; align-items: center; gap: 12px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--teal); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; font-weight: 500; color: #0e0f11; flex-shrink: 0; }
   header h1 { font-size: 15px; font-weight: 500; color: var(--text); }
   header p  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
 
-  .main { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; }
+  .main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
 
-  .intro {
-    background: var(--teal-bg);
-    border: 1px solid rgba(45,212,160,0.18);
-    border-radius: var(--radius-lg);
-    padding: 14px 18px;
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 32px;
-    line-height: 1.7;
-  }
+  .intro { background: var(--teal-bg); border: 1px solid rgba(45,212,160,0.18); border-radius: var(--radius-lg); padding: 14px 18px; font-size: 13px; color: var(--text-dim); margin-bottom: 32px; line-height: 1.7; }
   .intro strong { color: var(--teal); font-weight: 500; }
 
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
 
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-  }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .panel-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
 
-  .panel-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-  }
+  /* ── Mode toggle ── */
+  .mode-toggle { display: flex; background: var(--surface2); border: 1px solid var(--border-accent); border-radius: var(--radius); padding: 3px; gap: 3px; margin-bottom: 18px; }
+  .mode-btn { flex: 1; padding: 7px 10px; border: none; border-radius: 4px; font-family: var(--sans); font-size: 12px; font-weight: 500; cursor: pointer; background: transparent; color: var(--text-muted); transition: background 0.15s, color 0.15s; }
+  .mode-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+  .mode-btn.active.sl { color: var(--teal); }
+  .mode-btn.active.asa { color: var(--blue); }
 
+  /* ── Fields ── */
   .field { margin-bottom: 14px; }
-  .field label {
-    display: block;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 5px;
-    font-family: var(--mono);
-  }
-  .field input {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    font-size: 15px;
-    font-family: var(--mono);
-    font-weight: 500;
-    color: var(--text);
-    transition: border-color 0.15s;
-  }
-  .field input:focus {
-    outline: none;
-    border-color: var(--teal-dim);
-    background: var(--surface);
-  }
+  .field label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-family: var(--mono); }
+  .field input { width: 100%; background: var(--surface2); border: 1px solid var(--border-accent); border-radius: var(--radius); padding: 8px 12px; font-size: 15px; font-family: var(--mono); font-weight: 500; color: var(--text); transition: border-color 0.15s; }
+  .field input:focus { outline: none; border-color: var(--teal-dim); background: var(--surface); }
+  .field input.asa-input:focus { border-color: #3b82f6; }
+  .field input.occ-input { border-style: dashed; }
+  .field input.occ-input:focus { border-style: solid; border-color: var(--amber); }
+  .field input::placeholder { color: var(--text-muted); font-size: 13px; }
 
-  .shrink-row {
-    display: flex; align-items: center; gap: 12px;
-    margin-top: 6px;
-  }
-  .shrink-row input[type=range] {
-    flex: 1; accent-color: var(--teal);
-    background: transparent; border: none; padding: 0;
-    cursor: pointer;
-  }
-  .shrink-val {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--teal);
-    min-width: 36px;
-    text-align: right;
-  }
+  .opt-badge { font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 100px; background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); font-family: var(--sans); letter-spacing: 0.03em; }
+  .constrained-badge { font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 100px; background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); font-family: var(--sans); letter-spacing: 0.03em; }
 
-  .btn {
-    width: 100%;
-    margin-top: 20px;
-    padding: 11px;
-    background: var(--teal);
-    border: none;
-    border-radius: var(--radius);
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 600;
-    color: #0e0f11;
-    cursor: pointer;
-    letter-spacing: 0.01em;
-    transition: opacity 0.15s, transform 0.1s;
-  }
+  .shrink-row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .shrink-row input[type=range] { flex: 1; accent-color: var(--teal); background: transparent; border: none; padding: 0; cursor: pointer; }
+  .shrink-val { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--teal); min-width: 36px; text-align: right; }
+
+  .btn { width: 100%; margin-top: 20px; padding: 11px; background: var(--teal); border: none; border-radius: var(--radius); font-family: var(--sans); font-size: 14px; font-weight: 600; color: #0e0f11; cursor: pointer; letter-spacing: 0.01em; transition: opacity 0.15s, transform 0.1s; }
   .btn:hover { opacity: 0.88; }
   .btn:active { transform: scale(0.99); }
 
+  /* ── Results ── */
   .results-section { margin-top: 28px; }
+  .section-divider { margin: 28px 0 12px; display: flex; align-items: center; gap: 8px; }
+  .section-divider span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  .section-divider span:last-child { flex: 1; height: 1px; background: var(--border); }
 
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  .metric {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-  }
-  .metric.big {
-    border-color: rgba(45,212,160,0.25);
-    background: var(--teal-bg);
-  }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; transition: opacity 0.2s; }
+  .metric.big { border-color: rgba(45,212,160,0.25); background: var(--teal-bg); }
+  .metric.big-asa { border-color: var(--blue-border); background: var(--blue-bg); }
+  .metric.occ-card { border-color: rgba(245,158,11,0.22); background: var(--amber-bg); }
+  .metric.occ-card.constrained { border-style: dashed; opacity: 0.7; }
   .metric .m-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-family: var(--mono); }
-  .metric .m-val {
-    font-size: 26px; font-weight: 300;
-    font-family: var(--mono); color: var(--text);
-    letter-spacing: -0.02em;
-  }
+  .metric .m-label-row { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+  .metric .m-val { font-size: 26px; font-weight: 300; font-family: var(--mono); color: var(--text); letter-spacing: -0.02em; }
   .metric.big .m-val { color: var(--teal); }
+  .metric.big-asa .m-val { color: var(--blue); }
+  .metric.occ-card .m-val { color: var(--amber); }
   .metric .m-unit { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .metric.dimmed { opacity: 0.35; pointer-events: none; }
 
+  /* ── Steps ── */
   .steps { margin-bottom: 24px; }
-  .step {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 12px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-  }
+  .step { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: start; }
   .step:last-child { border-bottom: none; }
-  .step-num {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--surface2);
-    border: 1px solid var(--border-accent);
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-muted);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; margin-top: 2px;
-  }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border-accent); font-family: var(--mono); font-size: 10px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
   .step-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
-  .step-formula {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 3px;
-  }
-  .step-value {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--teal);
-  }
+  .step-formula { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+  .step-value { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--teal); }
+  .step-value.asa-color { color: var(--blue); }
+  .step-value.occ-color { color: var(--amber); }
   .step-note { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
 
-  .agent-table {
-    width: 100%; border-collapse: collapse;
-    font-size: 12px; font-family: var(--mono);
-    margin-top: 10px;
-  }
-  .agent-table th {
-    text-align: left; padding: 6px 10px;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-    font-weight: 500;
-  }
+  /* ── Agent iteration table ── */
+  .agent-table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--mono); margin-top: 10px; }
+  .agent-table th { text-align: left; padding: 6px 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 500; }
   .agent-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
   .agent-table tr.pass td { color: var(--green); background: var(--green-bg); }
   .agent-table tr.fail td { color: var(--text-dim); }
-
-  .badge {
-    display: inline-block; font-size: 11px; font-weight: 500;
-    padding: 2px 8px; border-radius: 100px;
-    font-family: var(--sans);
-  }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 100px; font-family: var(--sans); }
   .badge-pass { background: var(--green-bg); color: var(--green); border: 1px solid rgba(134,239,172,0.2); }
   .badge-fail { background: var(--red-bg); color: var(--red); border: 1px solid rgba(248,113,113,0.15); }
+  .badge-occ-fail { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 
-  .hidden { display: none; }
-
-  footer {
-    text-align: center;
-    padding: 24px;
-    font-size: 12px;
-    color: var(--text-muted);
-    border-top: 1px solid var(--border);
-    font-family: var(--mono);
-  }
-
-  .panel-title-row {
-    display: flex; align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .panel-title-row .panel-title { margin-bottom: 0; }
+  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); font-family: var(--mono); }
 </style>
 </head>
 <body>
@@ -278,12 +143,19 @@
 <div class="main">
 
   <div class="intro">
-    <strong>Erlang C</strong> models an infinite-wait queue (no abandonment). It answers: given a call volume, AHT, and service level target, how many concurrent agents — and therefore how many FTEs — do you need? Adjust inputs and click <strong>Calculate</strong>.
+    <strong>Erlang C</strong> models an infinite-wait queue (no abandonment). Choose a <strong>Service Level</strong> target (% answered within N seconds) or an <strong>ASA target</strong> (average speed of answer). Optionally cap agent <strong>occupancy</strong> to avoid burnout. Adjust inputs and click <strong>Calculate</strong>.
   </div>
 
   <div class="two-col">
+    <!-- LEFT PANEL -->
     <div class="panel">
       <div class="panel-title">Call &amp; service parameters</div>
+
+      <!-- Mode toggle -->
+      <div class="mode-toggle">
+        <button id="mode-btn-sl"  class="mode-btn active sl"  onclick="setMode('sl')">📊 Service Level target</button>
+        <button id="mode-btn-asa" class="mode-btn asa"        onclick="setMode('asa')">⏱ ASA target</button>
+      </div>
 
       <div class="field">
         <label>Monthly volume (calls)</label>
@@ -293,16 +165,35 @@
         <label>Average handle time — AHT (seconds)</label>
         <input type="number" id="aht" value="408" min="1" />
       </div>
-      <div class="field">
-        <label>Service level target (%)</label>
-        <input type="number" id="sl_target" value="80" min="1" max="100" />
+
+      <!-- SL fields -->
+      <div id="sl-fields">
+        <div class="field">
+          <label>Service level target (%)</label>
+          <input type="number" id="sl_target" value="80" min="1" max="100" />
+        </div>
+        <div class="field">
+          <label>Answer within (seconds)</label>
+          <input type="number" id="sl_time" value="30" min="1" />
+        </div>
       </div>
+
+      <!-- ASA field -->
+      <div id="asa-fields" style="display:none">
+        <div class="field">
+          <label>ASA target (seconds)</label>
+          <input type="number" id="asa_target" value="60" min="1" class="asa-input" />
+        </div>
+      </div>
+
+      <!-- Occupancy input (optional) -->
       <div class="field">
-        <label>Answer within (seconds)</label>
-        <input type="number" id="sl_time" value="30" min="1" />
+        <label>Max occupancy target (%) <span class="opt-badge">optional</span></label>
+        <input type="number" id="occ_target" class="occ-input" placeholder="e.g. 85 — leave blank to compute" min="1" max="99" />
       </div>
     </div>
 
+    <!-- RIGHT PANEL -->
     <div class="panel">
       <div class="panel-title">Operations &amp; workforce</div>
 
@@ -326,26 +217,31 @@
     </div>
   </div>
 
+  <!-- ── RESULTS ── -->
   <div class="results-section" id="results-section">
-    <div style="margin: 28px 0 12px; display:flex; align-items:center; gap:8px;">
-      <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500; color:var(--text-muted);">Results</span>
-      <span style="flex:1; height:1px; background:var(--border);"></span>
-    </div>
+    <div class="section-divider"><span>Results</span><span></span></div>
 
     <div class="metrics-grid">
       <div class="metric"><div class="m-label">λ — hourly rate</div><div class="m-val" id="r-lambda">—</div><div class="m-unit">calls / hour</div></div>
       <div class="metric"><div class="m-label">A — traffic (Erlangs)</div><div class="m-val" id="r-traffic">—</div><div class="m-unit">Erlangs</div></div>
       <div class="metric"><div class="m-label">Concurrent agents (N)</div><div class="m-val" id="r-agents">—</div><div class="m-unit">minimum</div></div>
-      <div class="metric"><div class="m-label">Achieved service level</div><div class="m-val" id="r-sl">—</div><div class="m-unit">at threshold</div></div>
-      <div class="metric"><div class="m-label">Est. avg speed of answer</div><div class="m-val" id="r-asa">—</div><div class="m-unit">seconds</div></div>
+      <div class="metric" id="card-sl"><div class="m-label">Achieved service level</div><div class="m-val" id="r-sl">—</div><div class="m-unit">at threshold</div></div>
+      <div class="metric" id="card-asa"><div class="m-label">Avg speed of answer</div><div class="m-val" id="r-asa">—</div><div class="m-unit">seconds (estimated)</div></div>
+      <!-- Occupancy output card — dimmed when used as input -->
+      <div class="metric occ-card" id="card-occ">
+        <div class="m-label-row">
+          <span class="m-label" style="margin-bottom:0">Agent occupancy</span>
+          <span class="constrained-badge" id="occ-constrained-badge" style="display:none">input</span>
+        </div>
+        <div class="m-val" id="r-occ">—</div>
+        <div class="m-unit" id="r-occ-unit">of available time on calls</div>
+      </div>
       <div class="metric big"><div class="m-label">Base FTE</div><div class="m-val" id="r-base-fte">—</div><div class="m-unit">no shrinkage</div></div>
       <div class="metric big"><div class="m-label">Required FTE</div><div class="m-val" id="r-final-fte">—</div><div class="m-unit">incl. shrinkage</div></div>
     </div>
 
-    <div style="margin: 24px 0 12px; display:flex; align-items:center; gap:8px;">
-      <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500; color:var(--text-muted);">Methodology — step by step</span>
-      <span style="flex:1; height:1px; background:var(--border);"></span>
-    </div>
+    <!-- ── METHODOLOGY ── -->
+    <div class="section-divider"><span>Methodology — step by step</span><span></span></div>
 
     <div class="steps">
       <div class="step">
@@ -376,15 +272,25 @@
       <div class="step">
         <div class="step-num">4</div>
         <div>
-          <div class="step-title">Erlang C — iterate N until service level target is met</div>
-          <div class="step-note" style="margin-bottom:8px;">SL = 1 − C(N,A) × e^(−(N−A) × T ÷ AHT) &nbsp;where T = answer threshold</div>
+          <div class="step-title" id="s4-title">Erlang C — iterate N until target is met</div>
+          <div class="step-note" id="s4-note" style="margin-bottom:8px;">—</div>
           <div id="agent-table-wrap"></div>
+        </div>
+      </div>
+      <!-- Occupancy step — shown only when occ_target is set -->
+      <div class="step" id="step-occ" style="display:none">
+        <div class="step-num">4b</div>
+        <div>
+          <div class="step-title">Occupancy constraint check</div>
+          <div class="step-formula" id="s4b-formula">—</div>
+          <div class="step-value occ-color" id="s4b-value">—</div>
+          <div class="step-note" id="s4b-note">—</div>
         </div>
       </div>
       <div class="step">
         <div class="step-num">5</div>
         <div>
-          <div class="step-title">Base FTE (concurrent agents = FTE at 100% occupancy)</div>
+          <div class="step-title">Base FTE</div>
           <div class="step-formula" id="s5-formula">—</div>
           <div class="step-value" id="s5-value">—</div>
         </div>
@@ -409,6 +315,7 @@
 <footer>erlang-c-fte-calculator · Erlang C queueing model · open source</footer>
 
 <script>
+// ── Core maths ──────────────────────────────────────────────
 function erlangC(A, N) {
   if (N <= A) return 1;
   let sumTerm = 1, aPow = 1;
@@ -417,54 +324,113 @@ function erlangC(A, N) {
   const lastTerm = aPow * N / (N - A);
   return lastTerm / (sumTerm + lastTerm);
 }
-
 function serviceLevel(N, A, T, AHT) {
-  const Pc = erlangC(A, N);
-  return 1 - Pc * Math.exp(-(N - A) * T / AHT);
+  return 1 - erlangC(A, N) * Math.exp(-(N - A) * T / AHT);
 }
-
 function calcASA(N, A, AHT) {
   return erlangC(A, N) * AHT / (N - A);
 }
+function occupancy(A, N) {
+  return A / N;
+}
 
+// ── Mode ────────────────────────────────────────────────────
+let currentMode = 'sl';
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('sl-fields').style.display  = mode === 'sl'  ? '' : 'none';
+  document.getElementById('asa-fields').style.display = mode === 'asa' ? '' : 'none';
+  document.getElementById('mode-btn-sl').className  = 'mode-btn sl'  + (mode === 'sl'  ? ' active' : '');
+  document.getElementById('mode-btn-asa').className = 'mode-btn asa' + (mode === 'asa' ? ' active' : '');
+  // Highlight ASA card when in ASA mode
+  const asaCard = document.getElementById('card-asa');
+  const slCard  = document.getElementById('card-sl');
+  if (mode === 'asa') {
+    asaCard.classList.add('big-asa');
+    slCard.classList.add('dimmed');
+  } else {
+    asaCard.classList.remove('big-asa');
+    slCard.classList.remove('dimmed');
+  }
+  compute();
+}
+
+// ── Main compute ─────────────────────────────────────────────
 function compute() {
-  const volume   = parseFloat(document.getElementById('volume').value)    || 0;
-  const aht      = parseFloat(document.getElementById('aht').value)       || 0;
-  const slTarget = parseFloat(document.getElementById('sl_target').value) / 100;
-  const slTime   = parseFloat(document.getElementById('sl_time').value)   || 30;
-  const workDays = parseFloat(document.getElementById('work_days').value) || 22;
-  const hoursDay = parseFloat(document.getElementById('hours_day').value) || 8;
-  const shrinkage= parseFloat(document.getElementById('shrinkage').value) / 100;
+  const volume    = parseFloat(document.getElementById('volume').value)     || 0;
+  const aht       = parseFloat(document.getElementById('aht').value)        || 0;
+  const slTarget  = parseFloat(document.getElementById('sl_target').value)  / 100;
+  const slTime    = parseFloat(document.getElementById('sl_time').value)     || 30;
+  const asaTarget = parseFloat(document.getElementById('asa_target').value) || 0;
+  const workDays  = parseFloat(document.getElementById('work_days').value)  || 22;
+  const hoursDay  = parseFloat(document.getElementById('hours_day').value)  || 8;
+  const shrinkage = parseFloat(document.getElementById('shrinkage').value)  / 100;
+  const occRaw    = document.getElementById('occ_target').value.trim();
+  const occTarget = occRaw !== '' ? parseFloat(occRaw) / 100 : null;
 
   const opHours = workDays * hoursDay;
   const lambda  = volume / opHours;
   const A       = lambda * aht / 3600;
 
-  // Find minimum N
-  let N = Math.max(1, Math.ceil(A) + 1);
+  // ── Step 4: iterate N until primary target met ──────────────
   const rows = [];
-  for (let n = Math.max(1, Math.ceil(A)); n <= Math.ceil(A) + 15; n++) {
-    if (n <= A) { rows.push({ n, pc: 1, sl: 0, pass: false }); continue; }
-    const pc = erlangC(A, n);
-    const sl = serviceLevel(n, A, slTime, aht);
-    const pass = sl >= slTarget;
-    rows.push({ n, pc, sl, pass });
-    if (pass) { N = n; break; }
+  let primaryN = null;
+
+  for (let n = Math.max(1, Math.ceil(A)); n <= Math.ceil(A) + 20; n++) {
+    if (n <= A) { rows.push({ n, pc: 1, sl: 0, asa: Infinity, occ: 1, pass: false }); continue; }
+    const pc  = erlangC(A, n);
+    const sl  = serviceLevel(n, A, slTime, aht);
+    const asa = calcASA(n, A, aht);
+    const occ = occupancy(A, n);
+
+    let pass = currentMode === 'sl' ? sl >= slTarget : asa <= asaTarget;
+    rows.push({ n, pc, sl, asa, occ, pass });
+    if (pass && primaryN === null) { primaryN = n; break; }
   }
 
-  const sl_achieved = serviceLevel(N, A, slTime, aht);
-  const asa         = calcASA(N, A, aht);
-  const baseFTE     = N;
-  const finalFTE    = N / (1 - shrinkage);
+  if (primaryN === null) primaryN = rows[rows.length - 1].n;
 
-  document.getElementById('r-lambda').textContent    = lambda.toFixed(2);
-  document.getElementById('r-traffic').textContent   = A.toFixed(4);
-  document.getElementById('r-agents').textContent    = N;
-  document.getElementById('r-sl').textContent        = (sl_achieved * 100).toFixed(1) + '%';
-  document.getElementById('r-asa').textContent       = asa.toFixed(1) + 's';
-  document.getElementById('r-base-fte').textContent  = baseFTE;
-  document.getElementById('r-final-fte').textContent = finalFTE.toFixed(2) + ' → ' + Math.ceil(finalFTE);
+  // ── Occupancy constraint: bump N if needed ──────────────────
+  let N = primaryN;
+  let occBumped = false;
+  if (occTarget !== null) {
+    while (N <= A || occupancy(A, N) > occTarget) {
+      N++;
+      occBumped = occupancy(A, primaryN) > occTarget;
+    }
+  }
 
+  const sl_achieved  = serviceLevel(N, A, slTime, aht);
+  const asa_achieved = calcASA(N, A, aht);
+  const occ_achieved = occupancy(A, N);
+  const baseFTE      = N;
+  const finalFTE     = N / (1 - shrinkage);
+
+  // ── Update metric cards ──────────────────────────────────────
+  document.getElementById('r-lambda').textContent   = lambda.toFixed(2);
+  document.getElementById('r-traffic').textContent  = A.toFixed(4);
+  document.getElementById('r-agents').textContent   = N;
+  document.getElementById('r-sl').textContent       = (sl_achieved * 100).toFixed(1) + '%';
+  document.getElementById('r-asa').textContent      = asa_achieved.toFixed(1) + 's';
+  document.getElementById('r-occ').textContent      = (occ_achieved * 100).toFixed(1) + '%';
+  document.getElementById('r-base-fte').textContent = baseFTE;
+  document.getElementById('r-final-fte').textContent= finalFTE.toFixed(2) + ' → ' + Math.ceil(finalFTE);
+
+  // Occupancy card: dim and badge if used as input
+  const occCard   = document.getElementById('card-occ');
+  const occBadge  = document.getElementById('occ-constrained-badge');
+  const occUnit   = document.getElementById('r-occ-unit');
+  if (occTarget !== null) {
+    occCard.classList.add('constrained');
+    occBadge.style.display = 'inline';
+    occUnit.textContent = 'constrained to ≤ ' + (occTarget*100).toFixed(0) + '%';
+  } else {
+    occCard.classList.remove('constrained');
+    occBadge.style.display = 'none';
+    occUnit.textContent = 'of available time on calls';
+  }
+
+  // ── Step text updates ────────────────────────────────────────
   document.getElementById('s1-formula').textContent = workDays + ' days × ' + hoursDay + ' hrs/day';
   document.getElementById('s1-value').textContent   = '= ' + opHours + ' operating hours/month';
 
@@ -474,27 +440,70 @@ function compute() {
   document.getElementById('s3-formula').textContent = lambda.toFixed(4) + ' × ' + aht + ' ÷ 3600';
   document.getElementById('s3-value').textContent   = '= ' + A.toFixed(4) + ' Erlangs';
 
-  let tbl = '<table class="agent-table"><thead><tr><th>N agents</th><th>P(wait)</th><th>Service level</th><th>Meets target?</th></tr></thead><tbody>';
+  // Step 4 title + note based on mode
+  if (currentMode === 'sl') {
+    document.getElementById('s4-title').textContent = 'Erlang C — iterate N until SL target is met';
+    document.getElementById('s4-note').textContent  = 'SL = 1 − C(N,A) × e^(−(N−A) × T ÷ AHT)   where T = answer threshold';
+  } else {
+    document.getElementById('s4-title').textContent = 'Erlang C — iterate N until ASA target is met';
+    document.getElementById('s4-note').textContent  = 'ASA = C(N,A) × AHT ÷ (N − A)   find N where ASA ≤ ' + asaTarget + 's';
+  }
+
+  // Iteration table
+  let colHeaders = currentMode === 'sl'
+    ? '<th>N agents</th><th>P(wait)</th><th>Occupancy</th><th>Service level</th><th>Meets target?</th>'
+    : '<th>N agents</th><th>P(wait)</th><th>Occupancy</th><th>ASA (seconds)</th><th>Meets target?</th>';
+
+  let tbl = '<table class="agent-table"><thead><tr>' + colHeaders + '</tr></thead><tbody>';
   rows.forEach(r => {
-    const cls = r.pass ? 'pass' : 'fail';
+    const cls   = r.pass ? 'pass' : 'fail';
     const badge = r.pass
       ? '<span class="badge badge-pass">✓ yes</span>'
       : '<span class="badge badge-fail">✗ no</span>';
-    tbl += `<tr class="${cls}"><td>${r.n}</td><td>${(r.pc*100).toFixed(1)}%</td><td>${(r.sl*100).toFixed(1)}%</td><td>${badge}</td></tr>`;
+    const metric = currentMode === 'sl'
+      ? (r.sl * 100).toFixed(1) + '%'
+      : (r.asa === Infinity ? '—' : r.asa.toFixed(1) + 's');
+    tbl += `<tr class="${cls}"><td>${r.n}</td><td>${(r.pc*100).toFixed(1)}%</td><td>${(r.occ*100).toFixed(1)}%</td><td>${metric}</td><td>${badge}</td></tr>`;
   });
   tbl += '</tbody></table>';
   document.getElementById('agent-table-wrap').innerHTML = tbl;
 
-  document.getElementById('s5-formula').textContent = 'Minimum concurrent agents required';
+  // Step 4b: occupancy constraint
+  const step4b = document.getElementById('step-occ');
+  if (occTarget !== null) {
+    step4b.style.display = '';
+    const occAtPrimary = occupancy(A, primaryN);
+    document.getElementById('s4b-formula').textContent =
+      'Occ = A ÷ N = ' + A.toFixed(4) + ' ÷ ' + primaryN + ' = ' + (occAtPrimary*100).toFixed(1) + '%';
+
+    if (occBumped) {
+      document.getElementById('s4b-value').textContent =
+        'Exceeds cap of ' + (occTarget*100).toFixed(0) + '% → bumped N to ' + N + ' (Occ = ' + (occ_achieved*100).toFixed(1) + '%)';
+      document.getElementById('s4b-note').textContent =
+        'Occupancy constraint is the binding constraint — more agents needed than SL alone requires.';
+    } else {
+      document.getElementById('s4b-value').textContent =
+        'Occ ' + (occAtPrimary*100).toFixed(1) + '% ≤ cap ' + (occTarget*100).toFixed(0) + '% ✓ — N unchanged';
+      document.getElementById('s4b-note').textContent =
+        'SL/ASA target is the binding constraint.';
+    }
+  } else {
+    step4b.style.display = 'none';
+  }
+
+  document.getElementById('s5-formula').textContent = 'Minimum concurrent agents satisfying all constraints';
   document.getElementById('s5-value').textContent   = '= ' + baseFTE + ' FTE';
 
   document.getElementById('s6-formula').textContent = baseFTE + ' ÷ (1 − ' + (shrinkage*100).toFixed(0) + '%)';
   document.getElementById('s6-value').textContent   = '= ' + finalFTE.toFixed(4) + ' → round up to ' + Math.ceil(finalFTE) + ' FTE';
 }
 
+// ── Live listeners ────────────────────────────────────────────
 document.getElementById('shrinkage').addEventListener('input', function() {
   document.getElementById('shrink-display').textContent = this.value + '%';
+  compute();
 });
+document.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('input', compute));
 
 compute();
 </script>
